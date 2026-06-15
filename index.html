@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>nono 今日状态分流器</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="app-header">
+        <h1>nono 今日状态分流器</h1>
+      </header>
+
+      <form id="stateForm" class="flow-form">
+        <section class="panel" aria-labelledby="basicStateTitle">
+          <h2 id="basicStateTitle">一、今日基础状态</h2>
+
+          <div class="field">
+            <p class="field-label">昨晚睡眠</p>
+            <div class="choice-grid">
+              <label class="choice-pill">
+                <input type="radio" name="sleep" value="good" />
+                <span>好</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="sleep" value="ok" checked />
+                <span>一般</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="sleep" value="poor" />
+                <span>差</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="sleep" value="none" />
+                <span>几乎没睡</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="energy">当前体力</label>
+            <div class="range-row">
+              <input id="energy" name="energy" type="range" min="0" max="10" value="5" />
+              <output id="energyValue" for="energy">5</output>
+            </div>
+            <div class="range-note">
+              <span>0 = 完全没力气</span>
+              <span>10 = 很有精神</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="anxiety">当前焦虑</label>
+            <div class="range-row">
+              <input id="anxiety" name="anxiety" type="range" min="0" max="10" value="4" />
+              <output id="anxietyValue" for="anxiety">4</output>
+            </div>
+            <div class="range-note">
+              <span>0 = 很平稳</span>
+              <span>10 = 非常焦虑</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mood">当前情绪低落</label>
+            <div class="range-row">
+              <input id="mood" name="mood" type="range" min="0" max="10" value="3" />
+              <output id="moodValue" for="mood">3</output>
+            </div>
+            <div class="range-note">
+              <span>0 = 不低落</span>
+              <span>10 = 很低落</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="chaos">当前分心/混乱感</label>
+            <div class="range-row">
+              <input id="chaos" name="chaos" type="range" min="0" max="10" value="5" />
+              <output id="chaosValue" for="chaos">5</output>
+            </div>
+            <div class="range-note">
+              <span>0 = 很清楚</span>
+              <span>10 = 很混乱</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <p class="field-label">身体不适</p>
+            <div class="choice-grid">
+              <label class="choice-pill">
+                <input type="radio" name="body" value="none" checked />
+                <span>无明显不适</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="body" value="mild" />
+                <span>有点不适</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="body" value="obvious" />
+                <span>明显不适</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="body" value="priority" />
+                <span>今天身体需要优先照顾</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="pressureTitle">
+          <h2 id="pressureTitle">二、今日现实压力</h2>
+
+          <div class="field">
+            <p class="field-label">今天是否有硬截止任务</p>
+            <div class="choice-grid">
+              <label class="choice-pill">
+                <input type="radio" name="deadline" value="none" checked />
+                <span>没有</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="deadline" value="loose" />
+                <span>有，但不紧急</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="deadline" value="push" />
+                <span>有，今天必须推进</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="deadline" value="complete" />
+                <span>有，今天必须完成</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <p class="field-label">今天可用时间</p>
+            <div class="choice-grid">
+              <label class="choice-pill">
+                <input type="radio" name="time" value="under15" />
+                <span>15分钟以内</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="time" value="30" checked />
+                <span>30分钟</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="time" value="60" />
+                <span>60分钟</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="time" value="90plus" />
+                <span>90分钟以上</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="time" value="unsure" />
+                <span>不确定</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mainTask">今天最重要的任务是什么？</label>
+            <textarea
+              id="mainTask"
+              name="mainTask"
+              rows="3"
+              placeholder="例如：刷题、写教案、整理资料、联系同事、搬家准备、休息恢复……"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="optionalTasks">今天还想做但不是必须做的任务</label>
+            <textarea id="optionalTasks" name="optionalTasks" rows="3" placeholder="可选"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="consumedThings">今天已经完成/已经消耗的事情</label>
+            <textarea
+              id="consumedThings"
+              name="consumedThings"
+              rows="3"
+              placeholder="例如：上班、带课、开会、通勤、处理消息、情绪消耗、身体不舒服但撑完了……"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="stuckTitle">
+          <h2 id="stuckTitle">三、当前最卡的点</h2>
+
+          <div class="field">
+            <p class="field-label">现在最像哪一种状态？</p>
+            <div class="checkbox-grid">
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="不知道从哪里开始" />
+                <span>不知道从哪里开始</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="明明知道要做但动不了" />
+                <span>明明知道要做但动不了</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="想做很多事但脑子乱" />
+                <span>想做很多事但脑子乱</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="很焦虑，怕来不及" />
+                <span>很焦虑，怕来不及</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="很累，只想躺着" />
+                <span>很累，只想躺着</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="情绪上来了，容易自责" />
+                <span>情绪上来了，容易自责</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="身体不舒服" />
+                <span>身体不舒服</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="被别人/工作影响了心情" />
+                <span>被别人/工作影响了心情</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="stuck" value="只是需要一个很小的第一步" />
+                <span>只是需要一个很小的第一步</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="action-bar" aria-label="操作按钮">
+          <button class="primary-button" type="submit">生成今日方案</button>
+          <button class="secondary-button" id="resetButton" type="button">清空重填</button>
+          <button class="secondary-button" id="copyButton" type="button" disabled>复制结果</button>
+        </div>
+      </form>
+
+      <section id="resultSection" class="result-card" tabindex="-1" hidden>
+        <div class="result-topline">
+          <h2>今日方案</h2>
+          <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+        </div>
+        <div id="resultContent"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      本工具只用于自我状态整理和任务分流，不用于诊断或治疗。
+    </footer>
+  </body>
+</html>
